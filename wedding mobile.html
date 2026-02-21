@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adis & Marsha Wedding</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@700&family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Poppins',sans-serif;
+color:#fff;
+overflow:hidden;
+background:
+linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url('https://hips.hearstapps.com/hmg-prod/images/gettyimages-1190043570-1-672cee697e7c8.jpg');
+background-size:cover;
+background-position:center;
+}
+
+/* Nama utama */
+.couple-name{
+font-family:'Great Vibes',cursive;
+font-size:55px;
+color:#f6e27a;
+text-shadow:0 0 15px rgba(212,175,55,0.7);
+}
+
+/* Subjudul */
+.section h2{
+font-family:'Playfair Display',serif;
+font-size:26px;
+letter-spacing:1px;
+margin-bottom:10px;
+color:#f6e27a;
+text-shadow:0 0 10px rgba(212,175,55,0.5);
+}
+
+.section{
+height:100vh;
+width:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:30px;
+position:absolute;
+top:0;
+left:100%;
+transition:0.6s ease;
+}
+
+.section.active{left:0;}
+
+.divider{
+width:70px;
+height:3px;
+background:linear-gradient(90deg,#d4af37,#f6e27a,#d4af37);
+margin:20px auto;
+border-radius:5px;
+}
+
+/* Tombol premium */
+button{
+margin-top:20px;
+padding:15px;
+width:85%;
+max-width:320px;
+border:none;
+border-radius:40px;
+background:rgba(255,215,0,0.15);
+backdrop-filter:blur(10px);
+color:#fff;
+font-weight:600;
+letter-spacing:1px;
+font-size:15px;
+box-shadow:0 0 15px rgba(212,175,55,0.5);
+transition:0.3s ease;
+}
+
+button:hover{
+background:linear-gradient(90deg,#d4af37,#f6e27a);
+color:#000;
+box-shadow:0 0 25px rgba(246,226,122,0.9);
+}
+
+input,select{
+padding:14px;
+width:85%;
+max-width:320px;
+margin:10px 0;
+border-radius:40px;
+border:none;
+font-size:14px;
+}
+
+iframe{
+width:100%;
+height:200px;
+border-radius:20px;
+margin-top:15px;
+}
+
+/* Opening */
+.opening{
+position:fixed;
+width:100%;
+height:100vh;
+background:rgba(0,0,0,0.85);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:999;
+text-align:center;
+}
+
+.envelope{
+font-size:65px;
+cursor:pointer;
+animation:float 2s ease-in-out infinite;
+margin-bottom:20px;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<!-- OPENING -->
+<div class="opening" id="opening">
+<div class="envelope" onclick="openInvite()">💌</div>
+<div class="couple-name">Adis & Marsha</div>
+<p style="margin-top:10px;opacity:0.8;">Tap Amplop Untuk Membuka</p>
+</div>
+
+<!-- SECTION 1 -->
+<div class="section active">
+<div class="couple-name">Adis & Marsha</div>
+<div class="divider"></div>
+<p style="max-width:300px;">
+Dengan penuh kebahagiaan, kami mengundang
+Anda untuk hadir di hari pernikahan kami.
+</p>
+<button onclick="nextSection(1)">Lanjut</button>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section">
+<h2>Waktu & Tempat</h2>
+<div class="divider"></div>
+<p>1 Maret 2026<br>19.00 WIB</p>
+<p>Hotel Ilhami<br>Srengat, Kota Blitar</p>
+
+<iframe src="https://www.google.com/maps?q=Hotel+Ilhami+Srengat+Blitar&output=embed"></iframe>
+
+<a href="https://maps.app.goo.gl/XkikS3UU4hBQdEmD6" target="_blank">
+<button>Lihat Lokasi</button>
+</a>
+
+<button onclick="nextSection(2)">Lanjut</button>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section">
+<h2>Love Story</h2>
+<div class="divider"></div>
+<p style="max-width:300px;">
+Dari pertemuan sederhana,
+tumbuhlah cinta yang membawa kami
+menuju ikatan suci pernikahan.
+</p>
+<button onclick="nextSection(3)">Lanjut</button>
+</div>
+
+<!-- SECTION 4 RSVP -->
+<div class="section">
+<h2>RSVP</h2>
+<div class="divider"></div>
+
+<form onsubmit="sendRSVP(); return false;">
+<input type="text" id="nama" placeholder="Nama Anda" required>
+<select id="kehadiran">
+<option value="Hadir">Hadir</option>
+<option value="Tidak Hadir">Tidak Hadir</option>
+</select>
+<button type="submit">Kirim Konfirmasi</button>
+</form>
+</div>
+
+<script>
+let sections=document.querySelectorAll('.section');
+
+function openInvite(){
+document.getElementById('opening').style.display='none';
+document.getElementById('music').play();
+}
+
+function nextSection(current){
+sections[current-1].classList.remove('active');
+sections[current].classList.add('active');
+}
+
+function sendRSVP(){
+let nama=document.getElementById("nama").value;
+let hadir=document.getElementById("kehadiran").value;
+let pesan=`Halo Adis & Marsha,%0ASaya ${nama} menyatakan: ${hadir}`;
+window.open(`https://wa.me/6281234567890?text=${pesan}`,'_blank');
+}
+</script>
+
+</body>
+</html>
